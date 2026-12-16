@@ -50,4 +50,7 @@ throw Error('SYNTAX ERROR: '+stmt)}
 try{while(pc<lines.length&&!cancelled){if(++steps>50000)throw Error('EXECUTION LIMIT: POSSIBLE INFINITE LOOP');const line=lines[pc++];try{await execute(line.stmt)}catch(e){throw Error('LINE '+line.num+': '+e.message)}if(steps%150===0)await new Promise(r=>setTimeout(r,0))}if(cancelled)output('BREAK');output('READY')}catch(e){output('? '+e.message);output('READY')}finally{started=false;$('run').disabled=false;$('input-row').hidden=true;pending=null}}
 $('run').onclick=runProgram;
 translate();status();
-</script></body></html>
+</script><!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"9d9104cbb1cb4f1a93ffa1e0dade2a8f"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body></html>
